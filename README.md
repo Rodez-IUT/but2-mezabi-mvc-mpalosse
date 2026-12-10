@@ -1,8 +1,9 @@
-# Mezabi-1
+# Mezabi
 
-### NOM : XXX
-### Prénom : YYY
+### NOM : PALOSSE
+### Prénom : Mathieu
 ### Groupe de TP :
 - [ ] A1-A2
-- [x] A3-A4
+- [ ] A3-A4
 - [ ] D
+- [ ] Prof

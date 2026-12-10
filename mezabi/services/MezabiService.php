@@ -29,4 +29,15 @@ class MezabiService {
             throw new PDOException($exception->getMessage(), (int)$exception->getCode());
         }
     }
+
+    public function editCategorieAction($pdo, $codeCategorie, $designationCategorie) {
+        try {
+            $sql = "update a_categories set designation = ? where code_categorie = ?";
+            $searchStmt = $pdo->prepare($sql);
+            $searchStmt->execute([$designationCategorie, $codeCategorie]);
+            return $searchStmt;
+        } catch(PDOException $exception) {
+            throw new PDOException($exception->getMessage(), (int)$exception->getCode());
+        }
+    }
 }

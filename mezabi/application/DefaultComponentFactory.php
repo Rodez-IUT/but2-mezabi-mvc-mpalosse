@@ -21,6 +21,7 @@ namespace application;
 
 use controllers\HomeController;
 use controllers\ArticlesController;
+use controllers\EditCategorieController;
 use services\MezabiService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -41,6 +42,7 @@ class DefaultComponentFactory implements ComponentFactory
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
             "Articles" => $this->buildArticlesController(),
+            "EditCategorie" => $this->buildEditCategorieController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -72,6 +74,14 @@ class DefaultComponentFactory implements ComponentFactory
     private function buildArticlesController(): ArticlesController
     {
         return new ArticlesController($this->buildServiceByName("Mezabi"));
+    }
+
+    /**
+     * @return EditCategorieController
+     */
+    private function buildEditCategorieController(): EditCategorieController
+    {
+        return new EditCategorieController($this->buildServiceByName("Mezabi"));
     }
 
     /**

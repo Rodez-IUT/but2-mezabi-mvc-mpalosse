@@ -71,8 +71,8 @@ Après avoir étudié le code source de l'application, répondez à la question 
 > Quel défaut de conception majeur comporte cette application sur la feature "Consultation des catégories et des articles"
 > par rapport au _design pattern_ MVC ?
 
-...  
-...
+Les contrôleurs contiennent des éléments de modèle (pdo et requêtes SQL)
+
 
 > fix #2.1 Revue de code OK
 

@@ -2,16 +2,20 @@
 namespace controllers;
 
 use yasmf\View;
+use services\MezabiService;
 
 class HomeController {
 
+    private MezabiService $mezabiService;
+
+    public function __construct(MezabiService $mezabiService)
+    {
+        $this->mezabiService = $mezabiService;
+    }
+
     public function index($pdo) {
         try {
-            $sql = "select code_categorie, designation 
-                from a_categories
-                order by code_categorie";
-            $searchStmt = $pdo->prepare($sql);
-            $searchStmt->execute();
+            $searchStmt = $this->mezabiService->homeAction($pdo);
             $view = new View("/views/all_categories");
             $view->setVar('searchStmt',$searchStmt);
             return $view;

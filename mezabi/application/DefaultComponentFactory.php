@@ -21,6 +21,7 @@ namespace application;
 
 use controllers\HomeController;
 use controllers\ArticlesController;
+use services\MezabiService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -49,27 +50,36 @@ class DefaultComponentFactory implements ComponentFactory
      * @return mixed the created service
      * @throws NoServiceAvailableForNameException when service is not found
      */
-    public function buildServiceByName(string $service_name): mixed
-    {
-        return new NoServiceAvailableForNameException($service_name);
+    public function buildServiceByName(string $service_name): mixed {
+        return match ($service_name) {
+        "Mezabi" => $this->buildMezabiService(),
+        default => throw new NoServiceAvailableForNameException($service_name)
+        };
     }
-
 
     /**
      * @return HomeController
      */
     private function buildHomeController(): HomeController
     {
-        return new HomeController();
+        return new HomeController($this->buildServiceByName("Mezabi"));
     }
 
 
     /**
-     * @return HomeController
+     * @return ArticlesController
      */
     private function buildArticlesController(): ArticlesController
     {
-        return new ArticlesController();
+        return new ArticlesController($this->buildServiceByName("Mezabi"));
+    }
+
+    /**
+     * @return MezabiService
+     */
+    private function buildMezabiService(): MezabiService
+    {
+        return new MezabiService();
     }
 
 }

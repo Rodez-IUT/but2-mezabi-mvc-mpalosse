@@ -60,6 +60,8 @@ $ docker logs mezabi-ct --follow
 
 > fix #1.2 Application fonctionne localement
 
+Ok, application fonctionne localement
+
 ## 2. Feature 2 : "Consultation des catégories et des articles"
 
 ### 2.1. Revue de code
